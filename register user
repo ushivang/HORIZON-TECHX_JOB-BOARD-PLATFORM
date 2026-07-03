@@ -1,0 +1,10 @@
+@app.route("/")
+def home():
+
+    conn=connect()
+
+    jobs=conn.execute("SELECT * FROM jobs").fetchall()
+
+    conn.close()
+
+    return render_template("index.html",jobs=jobs)
